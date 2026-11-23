@@ -1,15 +1,22 @@
 "use strict"
 
+//  Constants
 const choices = ["rock", "paper", "scissors"];
 
+//  Main
 game();
 
+//  Functions
 function getPlayerChoice() {
     return window.prompt("Choose. \nRock, paper or scissors?").toLowerCase();
 }
 
+function getRandomInt(max) {
+    return Math.floor(Math.random() * max);
+}
+
 function getComputerChoice() {
-    return Math.random(3);
+    return choices[getRandomInt(choices.length)];
 }
 
 function verifyChoice(choice) {
@@ -32,11 +39,12 @@ function getResult(player, cpu) {
                     break;
                 case choices[1]:    // Rock vs Paper = CPU
                     window.alert("Rock vs Paper\nYou Lose");  
-                    break;;  
+                    break;; 
                 case choices[2]:    // Rock vs Scissors = Player
                     window.alert("Rock vs Scissors\nYou Win");  
                     break;
             }
+            break;
         case choices[1]:    // Paper
             switch (cpu) {
                 case choices[0]:    // Paper vs Rock = Player
@@ -49,6 +57,7 @@ function getResult(player, cpu) {
                     window.alert("Paper vs Scissors\nYou Lose");
                     break;
             }
+            break;
         case choices[2]:    // Scissors
             switch (cpu) {
                 case choices[0]:    // Scissors vs Rock = CPU 
@@ -61,6 +70,7 @@ function getResult(player, cpu) {
                     window.alert("Scissors vs Scissors\nDraw");
                     break;   
             }
+            break;
     }
 }
 
@@ -71,6 +81,6 @@ function game() {
     if(verifyChoice(player)) {
         getResult(player, cpu); 
     } else {
-        window.alert("Incorrect choice")
+        window.alert("Incorrect choice");
     }
 }
