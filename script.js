@@ -1,5 +1,11 @@
 "use strict"
 
-const choices = ["Rock", "Paper", "Scissors"];
+const choices = ["rock", "paper", "scissors"];
 
-function getComputerChoice() {return Math.random(3);}
+function getUserChoice() {
+    return Window.prompt("Choose. \nRock, paper or scissors?").toLowerCase();
+}
+
+function getComputerChoice() {
+    return Math.random(3);
+}
