@@ -4,11 +4,17 @@
 const options = ["rock", "paper", "scissors"];
 
 const choices = document.querySelector("#choices");
+const results = document.querySelector("#result");
 
 const rockInp = document.querySelector("#rock");
 const paperInp = document.querySelector("#paper");
 const scissorInp = document.querySelector("#scissor");
 
+const result = document.createElement("p");
+
+const victory = "You win 😁";
+const lose = "You lose 🫣";
+const tie = "Tie 🦗";
 
 //  Main
 choices.addEventListener("click", game);
@@ -26,71 +32,72 @@ function getComputerChoice() {
     return options[getRandomInt(options.length)];
 }
 
-function verifyChoice(choice) {
-    switch (choice) {
-        case options[0]:
-        case options[1]:
-        case options[2]:
-            return true;
-        default:
-            return false;
-    }
-}
-
 function getResult(player, cpu) {
     switch (player) {
         case options[0]:    // Rock
             switch (cpu) {
                 case options[0]:    // Rock vs Rock = Draw
-                    window.alert("Rock vs Rock\nDraw");  
+                    roundTie("Rock vs Rock");
                     break;
                 case options[1]:    // Rock vs Paper = CPU
-                    window.alert("Rock vs Paper\nYou Lose");  
+                    roundLost("Rock vs Paper");
                     break;; 
                 case options[2]:    // Rock vs Scissors = Player
-                    window.alert("Rock vs Scissors\nYou Win");  
+                    roundWin("Rock vs Scissors"); 
                     break;
             }
             break;
         case options[1]:    // Paper
             switch (cpu) {
                 case options[0]:    // Paper vs Rock = Player
-                    window.alert("Paper vs Rock\nYou Win");  
+                    roundWin("Paper vs Rock"); 
                     break;  
                 case options[1]:    // Paper vs Paper = Draw
-                    window.alert("Paper vs Paper\nDraw");
+                    roundTie("Paper vs Paper");
                     break; 
                 case options[2]:    // Paper vs Scissors = CPU
-                    window.alert("Paper vs Scissors\nYou Lose");
+                    roundLost("Paper vs Scissors");
                     break;
             }
             break;
         case options[2]:    // Scissors
             switch (cpu) {
                 case options[0]:    // Scissors vs Rock = CPU 
-                    window.alert("Scissors vs Rock\nYou Lose");
+                    roundLost("Scissors vs Rock");
                     break;  
                 case options[1]:    // Scissors vs Paper = Player
-                    window.alert("Scissors vs Paper\nYou Win");
+                    roundWin("Scissors vs Paper"); 
                     break;   
                 case options[2]:    // Scissors vs Scissors = Draw
-                    window.alert("Scissors vs Scissors\nDraw");
+                    roundTie("Scissors vs Scissors");
                     break;   
             }
             break;
     }
 }
 
+function roundWin(fight) {
+    result.textContent = `${fight} : ${victory}`;
+    result.style["color"] = "green";
+    results.append(result);
+}
+
+function roundTie(fight) {
+    result.textContent = `${fight} : ${tie}`;
+    result.style["color"] = "white";
+    results.append(result);
+}
+
+function roundLost(fight) {
+    result.textContent = `${fight} : ${lose}`;
+    result.style["color"] = "red";
+    results.append(result);
+}
+
 function game(event) {
     let player = getPlayerChoice(event);
     if(options.includes(player)) {
         let cpu = getComputerChoice();
-
-        /*if(verifyChoice(player)) {
-            getResult(player, cpu); 
-        } else {
-            window.alert("Incorrect choice");
-        }*/
 
         getResult(player, cpu); 
     }
