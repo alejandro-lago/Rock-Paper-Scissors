@@ -1,14 +1,21 @@
 "use strict"
 
 //  Constants
-const choices = ["rock", "paper", "scissors"];
+const options = ["rock", "paper", "scissors"];
+
+const choices = document.querySelector("#choices");
+
+const rockInp = document.querySelector("#rock");
+const paperInp = document.querySelector("#paper");
+const scissorInp = document.querySelector("#scissor");
+
 
 //  Main
-game();
+choices.addEventListener("click", game);
 
 //  Functions
-function getPlayerChoice() {
-    return window.prompt("Choose. \nRock, paper or scissors?").toLowerCase();
+function getPlayerChoice(event) {
+    return event.target.id;
 }
 
 function getRandomInt(max) {
@@ -16,14 +23,14 @@ function getRandomInt(max) {
 }
 
 function getComputerChoice() {
-    return choices[getRandomInt(choices.length)];
+    return options[getRandomInt(options.length)];
 }
 
 function verifyChoice(choice) {
     switch (choice) {
-        case choices[0]:
-        case choices[1]:
-        case choices[2]:
+        case options[0]:
+        case options[1]:
+        case options[2]:
             return true;
         default:
             return false;
@@ -32,41 +39,41 @@ function verifyChoice(choice) {
 
 function getResult(player, cpu) {
     switch (player) {
-        case choices[0]:    // Rock
+        case options[0]:    // Rock
             switch (cpu) {
-                case choices[0]:    // Rock vs Rock = Draw
+                case options[0]:    // Rock vs Rock = Draw
                     window.alert("Rock vs Rock\nDraw");  
                     break;
-                case choices[1]:    // Rock vs Paper = CPU
+                case options[1]:    // Rock vs Paper = CPU
                     window.alert("Rock vs Paper\nYou Lose");  
                     break;; 
-                case choices[2]:    // Rock vs Scissors = Player
+                case options[2]:    // Rock vs Scissors = Player
                     window.alert("Rock vs Scissors\nYou Win");  
                     break;
             }
             break;
-        case choices[1]:    // Paper
+        case options[1]:    // Paper
             switch (cpu) {
-                case choices[0]:    // Paper vs Rock = Player
+                case options[0]:    // Paper vs Rock = Player
                     window.alert("Paper vs Rock\nYou Win");  
                     break;  
-                case choices[1]:    // Paper vs Paper = Draw
+                case options[1]:    // Paper vs Paper = Draw
                     window.alert("Paper vs Paper\nDraw");
                     break; 
-                case choices[2]:    // Paper vs Scissors = CPU
+                case options[2]:    // Paper vs Scissors = CPU
                     window.alert("Paper vs Scissors\nYou Lose");
                     break;
             }
             break;
-        case choices[2]:    // Scissors
+        case options[2]:    // Scissors
             switch (cpu) {
-                case choices[0]:    // Scissors vs Rock = CPU 
+                case options[0]:    // Scissors vs Rock = CPU 
                     window.alert("Scissors vs Rock\nYou Lose");
                     break;  
-                case choices[1]:    // Scissors vs Paper = Player
+                case options[1]:    // Scissors vs Paper = Player
                     window.alert("Scissors vs Paper\nYou Win");
                     break;   
-                case choices[2]:    // Scissors vs Scissors = Draw
+                case options[2]:    // Scissors vs Scissors = Draw
                     window.alert("Scissors vs Scissors\nDraw");
                     break;   
             }
@@ -74,13 +81,17 @@ function getResult(player, cpu) {
     }
 }
 
-function game() {
-    let player = getPlayerChoice();
-    let cpu = getComputerChoice();
+function game(event) {
+    let player = getPlayerChoice(event);
+    if(options.includes(player)) {
+        let cpu = getComputerChoice();
 
-    if(verifyChoice(player)) {
+        /*if(verifyChoice(player)) {
+            getResult(player, cpu); 
+        } else {
+            window.alert("Incorrect choice");
+        }*/
+
         getResult(player, cpu); 
-    } else {
-        window.alert("Incorrect choice");
     }
 }
