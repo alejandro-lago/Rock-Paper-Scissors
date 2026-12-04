@@ -38,5 +38,5 @@ Rock-Paper-Scissors/
 
 ## Acknowledgements
 
-Assignment and learning path by [The Odin Project](https://www.theodinproject.com/).
-The SVG are from the website [SVG-REPO](https://www.svgrepo.com/).
+- Assignment and learning path by [The Odin Project](https://www.theodinproject.com/).
+- The SVG are from the website [SVG-REPO](https://www.svgrepo.com/).
