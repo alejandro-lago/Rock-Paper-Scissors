@@ -4,12 +4,6 @@ A small browser game built as part of [The Odin Project](https://www.theodinproj
 
 ![alt text](img/Screenshot.png)
 
-<p align="center">
-  <img src="img/Rock.svg" alt="Rock" width="90" />
-  <img src="img/Paper.svg" alt="Paper" width="90" />
-  <img src="img/Scissor.svg" alt="Scissors" width="90" />
-</p>
-
 ## About
 
 This project was an exercise in wiring up a simple game loop with plain JavaScript:
