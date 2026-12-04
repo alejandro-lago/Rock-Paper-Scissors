@@ -4,33 +4,64 @@
 const options = ["rock", "paper", "scissors"];
 
 const choices = document.querySelector("#choices");
-const results = document.querySelector("#result");
+const container = document.querySelector("#container");
 
-const rockInp = document.querySelector("#rock");
-const paperInp = document.querySelector("#paper");
-const scissorInp = document.querySelector("#scissor");
+const divRound = document.createElement("div");
+const divScore = document.createElement("div");
+const divResult = document.createElement("div");
 
-const result = document.createElement("p");
+const paragraphRound = document.createElement("p");
+const paragraphScore = document.createElement("p");
+const paragraphResult = document.createElement("p");
 
 const victory = "You win 😁";
 const lose = "You lose 🫣";
-const tie = "Tie 🦗";
+
+let score = [0, 0];
 
 //  Main
+divRound.id = "round";
+divScore.id = "score";
+divResult.id = "result";
+
+paragraphScore.style["color"] = "white";
+
 choices.addEventListener("click", game);
 
 //  Functions
-function getPlayerChoice(event) {
-    return event.target.id;
+function game(event) {
+    let player = getPlayerChoice(event);
+    if(options.includes(player)) {
+        let cpu = getComputerChoice();
+
+        getResult(player, cpu);
+    }
+
+    paragraphScore.textContent = `${score[0]} | ${score[1]}`;
+
+    if(score.includes(5)) {
+        choices.classList.toggle("hidden");
+
+        score[0] === 5
+            ? paragraphResult.textContent = `${victory}`
+            : paragraphResult.textContent = `${lose}`;
+        
+        divResult.append(paragraphResult);
+        container.append(divResult);
+    }
+    divRound.append(paragraphRound);
+    divScore.append(paragraphScore);
+    
+
+    container.append(divRound);
+    container.append(divScore);
 }
 
-function getRandomInt(max) {
-    return Math.floor(Math.random() * max);
-}
+function getPlayerChoice(event) { return event.target.id; }
 
-function getComputerChoice() {
-    return options[getRandomInt(options.length)];
-}
+function getRandomInt(max) { return Math.floor(Math.random() * max); }
+
+function getComputerChoice() { return options[getRandomInt(options.length)]; }
 
 function getResult(player, cpu) {
     switch (player) {
@@ -77,28 +108,21 @@ function getResult(player, cpu) {
 }
 
 function roundWin(fight) {
-    result.textContent = `${fight} : ${victory}`;
-    result.style["color"] = "green";
-    results.append(result);
+    score[0]++;
+    paragraphRound.textContent = `${fight}`;
+
+    paragraphRound.style["color"] = "green";
 }
 
 function roundTie(fight) {
-    result.textContent = `${fight} : ${tie}`;
-    result.style["color"] = "white";
-    results.append(result);
+    paragraphRound.textContent = `${fight}`;
+
+    paragraphRound.style["color"] = "white";
 }
 
 function roundLost(fight) {
-    result.textContent = `${fight} : ${lose}`;
-    result.style["color"] = "red";
-    results.append(result);
-}
+    score[1]++;
+    paragraphRound.textContent = `${fight}`;
 
-function game(event) {
-    let player = getPlayerChoice(event);
-    if(options.includes(player)) {
-        let cpu = getComputerChoice();
-
-        getResult(player, cpu); 
-    }
+    paragraphRound.style["color"] = "red";
 }

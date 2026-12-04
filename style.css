@@ -1,15 +1,17 @@
 body { 
     background-color: rgb(0 0 0 / 0.9);
     font-family: "Gill Sans Extrabold", sans-serif;
+    padding-top: 5vh;
 
     display: flex;
     flex-direction: column;
-    gap: 10vh;
+    gap: 5vh;
 }
 
 h1 {
     color: white;
-    
+    font-size: 4vh;
+    font-style: italic;
 
     display: flex;
     align-items: center;
@@ -29,10 +31,27 @@ img {
     height: auto;
 }
 
+#round,
+#score,
 #result {
-    font-size: 32px;
-
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+#round {
+    font-size: 32px;
+}
+
+#score {
+    padding: 0;
+    font-size: 70px;
+}
+
+#result {
+    font-size: 70px;
+}
+
+.hidden {
+    display: none !important;
 }
